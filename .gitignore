@@ -1,0 +1,7 @@
+# ---------------------------------------------------------------------------
+# Jellyfin server state: user accounts, password hashes, API keys, device
+# tokens, playback history, and the full metadata cache (~24 MB and growing).
+# ---------------------------------------------------------------------------
+config/
+cache/
+transcodes/

@@ -1,0 +1,29 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    # Run as your user so files in config/cache stay owned by you
+    user: "1000:1000"
+    # Add the host 'render' group so the container can use the GPU
+    group_add:
+      - "105"
+    # host networking enables DLNA + client auto-discovery on the LAN
+    network_mode: host
+    devices:
+      # AMD Cezanne / Vega iGPU (pci 05:00.0) for VAAPI hardware transcoding
+      - /dev/dri/renderD129:/dev/dri/renderD129
+    volumes:
+      - /home/deanx33/Documents/projects/jellyfin/config:/config
+      - /home/deanx33/Documents/projects/jellyfin/cache:/cache
+      - /home/deanx33/media:/media:ro
+      # TorBox rclone FUSE mount. 'rslave' propagation is required so the
+      # mount appearing/reconnecting on the host shows up inside the container.
+      - type: bind
+        source: /home/deanx33/media/torbox
+        target: /media/torbox
+        read_only: true
+        bind:
+          propagation: rslave
+    environment:
+      - TZ=Asia/Riyadh
